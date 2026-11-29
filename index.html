@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HSK Vocab Check</title>
+<style>
+  :root {
+    --bg: #f6f4ef; --card: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #e2dfd8;
+    --yes: #2e7d4f; --no: #b3261e; --maybe: #8a6d1a; --accent: #3a5a8c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17171a; --card: #222226; --ink: #ececef; --muted: #9a9aa2; --line: #34343a;
+      --yes: #4fb57a; --no: #e5645b; --maybe: #d0ad4c; --accent: #7fa3dc;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0; }
+  button {
+    font: inherit; cursor: pointer; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink); padding: 10px 16px;
+  }
+  button:hover { border-color: var(--muted); }
+  button:disabled { opacity: .5; cursor: default; }
+  .link { background: none; border: none; color: var(--accent); padding: 6px 8px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .hidden { display: none !important; }
+  .muted { color: var(--muted); }
+  .small { font-size: 14px; }
+
+  #levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+  #levels button { padding: 14px 8px; text-align: center; }
+  #levels .num { font-size: 22px; font-weight: 600; display: block; }
+  #levels .prog { font-size: 12px; color: var(--muted); }
+
+  .stats { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+  .stats b { color: var(--ink); font-weight: 600; }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-bottom: 20px; }
+  .bar > div { height: 100%; background: var(--accent); width: 0; transition: width .2s; }
+
+  .word { font-size: clamp(56px, 18vw, 96px); text-align: center; margin: 8px 0 4px; line-height: 1.2; word-break: break-all; }
+  .q { text-align: center; color: var(--muted); margin-bottom: 20px; }
+  #details { border-top: 1px solid var(--line); padding-top: 16px; margin-bottom: 20px; }
+  #details .simp { font-size: 15px; color: var(--muted); }
+  #details .simp span { font-size: 24px; color: var(--ink); margin-left: 6px; }
+  .reading { margin-top: 12px; }
+  .pinyin { font-size: 20px; font-weight: 600; color: var(--accent); }
+  .reading ol { margin: 4px 0 0; padding-left: 22px; }
+
+  .answers { display: flex; gap: 10px; }
+  .answers button { flex: 1; padding: 14px 8px; font-weight: 600; font-size: 17px; }
+  #yes { color: var(--yes); border-color: var(--yes); }
+  #no { color: var(--no); border-color: var(--no); }
+  #maybe { color: var(--maybe); border-color: var(--maybe); }
+  .keys { text-align: center; margin-top: 10px; font-size: 12px; color: var(--muted); }
+
+  .toolbar { display: flex; justify-content: space-between; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+
+  #dump table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  #dump th, #dump td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  #dump td.t { font-size: 20px; white-space: nowrap; }
+  #dump .dumpbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+  #dump .tablewrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>HSK Vocab Check</h1>
+    <div>
+      <button class="link hidden" id="changeLevel">Change level</button>
+      <button id="dumpBtn">Dump unknown</button>
+    </div>
+  </header>
+
+  <p id="loading" class="muted">Loading vocabulary…</p>
+
+  <!-- Level picker -->
+  <section id="picker" class="card hidden">
+    <div>Which HSK level do you want to study?</div>
+    <div id="levels"></div>
+    <p class="muted small">HSK 3.0 publishes levels 7–9 as one combined word list.</p>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="stats">
+      <span>Level <b id="sLevel"></b></span>
+      <span>Known <b id="sYes"></b></span>
+      <span>Unknown <b id="sNo"></b></span>
+      <span>Remaining <b id="sLeft"></b></span>
+    </div>
+    <div class="bar"><div id="barFill"></div></div>
+
+    <div class="card" id="qcard">
+      <div class="word" lang="zh-Hant" id="word"></div>
+      <div class="q">Do you know this?</div>
+      <div id="details" class="hidden"></div>
+      <div class="answers">
+        <button id="yes">Yes</button>
+        <button id="maybe">Maybe</button>
+        <button id="no">No</button>
+      </div>
+      <div class="keys">Keys: Y / M / N</div>
+    </div>
+
+    <div class="card hidden" id="doneCard">
+      <p><b>You've answered every word in this level.</b></p>
+      <p class="muted" id="doneText"></p>
+      <button id="reviewNo">Review my “No” words</button>
+    </div>
+
+    <div class="toolbar">
+      <button class="link" id="undo" disabled>Undo last answer</button>
+      <button class="link" id="resetLevel">Reset this level</button>
+    </div>
+  </section>
+
+  <!-- Dump -->
+  <section id="dump" class="card hidden">
+    <div class="dumpbar">
+      <label>Level
+        <select id="dumpLevel"></select>
+      </label>
+      <button id="copyBtn">Copy as text</button>
+      <button class="link" id="closeDump">Close</button>
+    </div>
+    <p class="muted small" id="dumpCount"></p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Trad.</th><th>Simp.</th><th>Pinyin</th><th>English</th></tr></thead>
+        <tbody id="dumpBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const STORE_KEY = "hskvocab.answers.v1";   // { "<traditional>": "yes" | "no" }
+  const LEVEL_KEY = "hskvocab.level";
+  const $ = id => document.getElementById(id);
+
+  let vocab = {};          // level -> { trad -> {simplified, readings} }
+  let answers = load();    // trad -> "yes" | "no"
+  let level = null;
+  let queue = [];          // trad words still to ask in this session
+  let current = null;
+  let history = [];        // for undo: [{word, prev}]
+  let reviewMode = false;  // true when re-asking "no" words
+
+  function load() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch { return {}; }
+  }
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(answers)); } catch {}
+  }
+  function shuffle(a) {
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+  function counts(lv) {
+    const words = Object.keys(vocab[lv] || {});
+    let yes = 0, no = 0;
+    for (const w of words) { if (answers[w] === "yes") yes++; else if (answers[w] === "no") no++; }
+    return { total: words.length, yes, no, left: words.length - yes - no };
+  }
+  function show(id) {
+    for (const s of ["picker", "quiz", "dump"]) $(s).classList.toggle("hidden", s !== id);
+    $("changeLevel").classList.toggle("hidden", id === "picker");
+  }
+
+  // ---------- Level picker ----------
+  function renderPicker() {
+    const box = $("levels");
+    box.innerHTML = "";
+    for (const lv of Object.keys(vocab)) {
+      const c = counts(lv);
+      const b = document.createElement("button");
+      b.innerHTML = `<span class="num">HSK ${lv}</span><span class="prog">${c.yes + c.no} / ${c.total} done</span>`;
+      b.onclick = () => startLevel(lv);
+      box.appendChild(b);
+    }
+    show("picker");
+  }
+
+  // ---------- Quiz ----------
+  function startLevel(lv, review = false) {
+    level = lv;
+    reviewMode = review;
+    try { localStorage.setItem(LEVEL_KEY, lv); } catch {}
+    const words = Object.keys(vocab[lv]);
+    queue = shuffle(words.filter(w => review ? answers[w] === "no" : !answers[w]));
+    history = [];
+    show("quiz");
+    next();
+  }
+
+  function updateStats() {
+    const c = counts(level);
+    $("sLevel").textContent = level;
+    $("sYes").textContent = c.yes;
+    $("sNo").textContent = c.no;
+    $("sLeft").textContent = reviewMode ? `${queue.length + (current ? 1 : 0)} (review)` : c.left;
+    $("barFill").style.width = (c.total ? 100 * (c.yes + c.no) / c.total : 0) + "%";
+    $("undo").disabled = history.length === 0;
+  }
+
+  function next() {
+    current = queue.shift() || null;
+    $("details").classList.add("hidden");
+    $("maybe").classList.remove("hidden");
+    if (!current) {
+      $("qcard").classList.add("hidden");
+      $("doneCard").classList.remove("hidden");
+      const c = counts(level);
+      $("doneText").textContent = `Known: ${c.yes} · Unknown: ${c.no}`;
+      $("reviewNo").disabled = c.no === 0;
+      reviewMode = false;
+    } else {
+      $("qcard").classList.remove("hidden");
+      $("doneCard").classList.add("hidden");
+      $("word").textContent = current;
+    }
+    updateStats();
+  }
+
+  function esc(s) {
+    return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  }
+
+  function reveal() {
+    const e = vocab[level][current];
+    let html = `<div class="simp">Simplified <span lang="zh-Hans">${esc(e.simplified)}</span></div>`;
+    for (const r of e.readings) {
+      html += `<div class="reading"><div class="pinyin">${esc(r.pinyin)}</div><ol>` +
+        r.meanings.map(m => `<li>${esc(m)}</li>`).join("") + `</ol></div>`;
+    }
+    $("details").innerHTML = html;
+    $("details").classList.remove("hidden");
+    $("maybe").classList.add("hidden");
+  }
+
+  function answer(val) {
+    if (!current) return;
+    history.push({ word: current, prev: answers[current] });
+    answers[current] = val;
+    save();
+    next();
+  }
+
+  function undo() {
+    const h = history.pop();
+    if (!h) return;
+    if (h.prev) answers[h.word] = h.prev; else delete answers[h.word];
+    save();
+    if (current) queue.unshift(current);
+    queue.unshift(h.word);
+    next();
+  }
+
+  $("yes").onclick = () => answer("yes");
+  $("no").onclick = () => answer("no");
+  $("maybe").onclick = reveal;
+  $("undo").onclick = undo;
+  $("reviewNo").onclick = () => startLevel(level, true);
+  $("changeLevel").onclick = renderPicker;
+  $("resetLevel").onclick = () => {
+    if (!confirm(`Clear all your answers for HSK ${level}?`)) return;
+    for (const w of Object.keys(vocab[level])) delete answers[w];
+    save();
+    startLevel(level);
+  };
+
+  document.addEventListener("keydown", e => {
+    if ($("quiz").classList.contains("hidden") || !current || e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if (k === "y") answer("yes");
+    else if (k === "n") answer("no");
+    else if (k === "m" && !$("maybe").classList.contains("hidden")) reveal();
+  });
+
+  // ---------- Dump unknown ----------
+  let prevView = "picker";
+  function unknownRows(lv) {
+    const levels = lv === "all" ? Object.keys(vocab) : [lv];
+    const seen = new Set(), rows = [];
+    for (const l of levels) {
+      for (const [w, e] of Object.entries(vocab[l])) {
+        if (answers[w] !== "no" || seen.has(w)) continue;
+        seen.add(w);
+        rows.push({ w, e, l });
+      }
+    }
+    return rows;
+  }
+  function renderDump() {
+    const lv = $("dumpLevel").value;
+    const rows = unknownRows(lv);
+    $("dumpCount").textContent = `${rows.length} word${rows.length === 1 ? "" : "s"} marked “No”.`;
+    $("dumpBody").innerHTML = rows.map(({ w, e }) =>
+      `<tr><td class="t" lang="zh-Hant">${esc(w)}</td><td lang="zh-Hans">${esc(e.simplified)}</td>` +
+      `<td>${e.readings.map(r => esc(r.pinyin)).join("<br>")}</td>` +
+      `<td>${e.readings.map(r => esc(r.meanings.join("; "))).join("<br>")}</td></tr>`
+    ).join("");
+  }
+  $("dumpBtn").onclick = () => {
+    if (!$("dump").classList.contains("hidden")) return;
+    prevView = $("quiz").classList.contains("hidden") ? "picker" : "quiz";
+    const sel = $("dumpLevel");
+    sel.innerHTML = `<option value="all">All levels</option>` +
+      Object.keys(vocab).map(l => `<option value="${l}">HSK ${l}</option>`).join("");
+    sel.value = level || "all";
+    renderDump();
+    show("dump");
+  };
+  $("dumpLevel").onchange = renderDump;
+  $("closeDump").onclick = () => prevView === "quiz" ? (show("quiz"), updateStats()) : renderPicker();
+  $("copyBtn").onclick = async () => {
+    const text = unknownRows($("dumpLevel").value).map(({ w, e }) =>
+      [w, e.simplified, e.readings.map(r => r.pinyin).join(" / "),
+       e.readings.map(r => r.meanings.join("; ")).join(" / ")].join("\t")
+    ).join("\n");
+    try { await navigator.clipboard.writeText(text); $("copyBtn").textContent = "Copied!"; }
+    catch { prompt("Copy this text:", text); }
+    setTimeout(() => $("copyBtn").textContent = "Copy as text", 1500);
+  };
+
+  // ---------- Boot ----------
+  fetch("hsk3_vocab.json")
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(data => {
+      vocab = data;
+      $("loading").classList.add("hidden");
+      renderPicker();
+    })
+    .catch(err => {
+      $("loading").textContent = "Could not load hsk3_vocab.json (" + err.message + "). " +
+        "If you opened this file directly from disk, serve it over HTTP instead (see README).";
+    });
+})();
+</script>
+</body>
+</html>
