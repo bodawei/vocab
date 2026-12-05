@@ -5,7 +5,7 @@ A single-page app for finding out which HSK vocabulary you already know.
 1. Pick an HSK level (1–6, or the combined 7–9 band).
 2. Each word is shown in **traditional** characters only. Answer **Yes**, **No**, or **Maybe**.
 3. **Maybe** reveals the simplified form, pinyin and English. The Maybe button then goes away, and you have to answer Yes or No.
-4. Your answers are saved in your browser's `localStorage`. When you come back, you only see the words you haven't answered yet.
+4. Your answers are saved in your browser's `localStorage`. If you **sign in with Google**, they are also saved to Firebase Firestore (document `users/<your uid>`) and synced across your devices. The first time you sign in on a browser, its existing answers are merged into your cloud copy. When you come back, you only see the words you haven't answered yet.
 5. **Dump unknown** lists every word you answered **No** to, for one level or all levels. You can copy the list as tab-separated text, which pastes cleanly into a spreadsheet or flashcard app.
 
 Other features: keyboard shortcuts (Y / M / N), **Undo last answer**, **Reset this level**, and a **Review my "No" words** pass once a level is finished.

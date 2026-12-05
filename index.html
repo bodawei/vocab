@@ -61,6 +61,28 @@
   #maybe { color: var(--maybe); border-color: var(--maybe); }
   .keys { text-align: center; margin-top: 10px; font-size: 12px; color: var(--muted); }
 
+  .titlebtn {
+    font: inherit; color: inherit; background: none; border: none; padding: 4px 0;
+    display: inline-flex; align-items: center; gap: 2px; margin-left: -4px;
+  }
+  .titlebtn:disabled { opacity: 1; cursor: default; margin-left: 0; }
+  .titlebtn:disabled .chev { display: none; }
+  .titlebtn:not(:disabled):hover { color: var(--accent); }
+  .hdr-right { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+  .hdr-right .link { padding: 6px; }
+  .menu { position: relative; }
+  .iconbtn { padding: 8px 10px; line-height: 0; }
+  .menu-list {
+    position: absolute; right: 0; top: calc(100% + 6px); z-index: 10; min-width: 210px;
+    display: flex; flex-direction: column; padding: 6px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .15);
+  }
+  .menu-list button { border: none; background: none; text-align: left; padding: 10px 12px; border-radius: 8px; }
+  .menu-list button:hover { background: var(--bg); }
+  .menu-list .danger { color: var(--no); }
+  .menu-note { padding: 6px 12px 10px; margin-bottom: 4px; font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+
   .toolbar { display: flex; justify-content: space-between; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
 
   #dump table { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -73,10 +95,21 @@
 <body>
 <main>
   <header>
-    <h1>HSK Vocab Check</h1>
-    <div>
-      <button class="link hidden" id="changeLevel">Change level</button>
-      <button id="dumpBtn">Dump unknown</button>
+    <h1><button id="changeLevel" class="titlebtn" disabled><svg class="chev" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>HSK Vocab Check</button></h1>
+    <div class="hdr-right">
+      <span id="syncStatus" class="muted small"></span>
+      <button class="link hidden" id="signIn">Sign in</button>
+      <div class="menu">
+        <button id="menuBtn" class="iconbtn" aria-label="Menu" aria-haspopup="menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div id="menuList" class="menu-list hidden" role="menu">
+          <div id="menuUser" class="menu-note hidden"></div>
+          <button role="menuitem" id="dumpBtn">Dump unknown words</button>
+          <button role="menuitem" id="resetLevel" class="danger hidden">Reset this level…</button>
+          <button role="menuitem" id="signOut" class="hidden">Sign out</button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -119,7 +152,6 @@
 
     <div class="toolbar">
       <button class="link" id="undo" disabled>Undo last answer</button>
-      <button class="link" id="resetLevel">Reset this level</button>
     </div>
   </section>
 
@@ -159,8 +191,17 @@
   function load() {
     try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch { return {}; }
   }
-  function save() {
+  // Saves answers locally and, when signed in, queues the changed words for Firestore.
+  function save(changed = []) {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(answers)); } catch {}
+    // Track unsent changes whenever this copy belongs to a cloud account, even if the
+    // Firebase code couldn't load this time (offline), so they are sent later
+    // instead of being overwritten by the cloud copy.
+    if (changed.length && (cloud || localStorage.getItem(SYNCED_KEY))) {
+      for (const w of changed) pending.add(w);
+      savePending();
+      scheduleFlush();
+    }
   }
   function shuffle(a) {
     for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
@@ -174,8 +215,21 @@
   }
   function show(id) {
     for (const s of ["picker", "quiz", "dump"]) $(s).classList.toggle("hidden", s !== id);
-    $("changeLevel").classList.toggle("hidden", id === "picker");
+    // In the quiz or word list, the title becomes a "‹ HSK Vocab Check" link back to the level picker.
+    $("changeLevel").disabled = id === "picker";
+    $("changeLevel").title = id === "picker" ? "" : "Back to levels";
+    $("resetLevel").classList.toggle("hidden", id !== "quiz");
   }
+
+  // ---------- Menu ----------
+  function setMenu(open) {
+    $("menuList").classList.toggle("hidden", !open);
+    $("menuBtn").setAttribute("aria-expanded", open);
+  }
+  $("menuBtn").onclick = e => { e.stopPropagation(); setMenu($("menuList").classList.contains("hidden")); };
+  $("menuList").addEventListener("click", e => { if (e.target.closest("button")) setMenu(false); });
+  document.addEventListener("click", e => { if (!e.target.closest(".menu")) setMenu(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 
   // ---------- Level picker ----------
   function renderPicker() {
@@ -195,6 +249,7 @@
   function startLevel(lv, review = false) {
     level = lv;
     reviewMode = review;
+    $("resetLevel").textContent = `Reset HSK ${lv}…`;
     try { localStorage.setItem(LEVEL_KEY, lv); } catch {}
     const words = Object.keys(vocab[lv]);
     queue = shuffle(words.filter(w => review ? answers[w] === "no" : !answers[w]));
@@ -252,7 +307,7 @@
     if (!current) return;
     history.push({ word: current, prev: answers[current] });
     answers[current] = val;
-    save();
+    save([current]);
     next();
   }
 
@@ -260,7 +315,7 @@
     const h = history.pop();
     if (!h) return;
     if (h.prev) answers[h.word] = h.prev; else delete answers[h.word];
-    save();
+    save([h.word]);
     if (current) queue.unshift(current);
     queue.unshift(h.word);
     next();
@@ -274,8 +329,9 @@
   $("changeLevel").onclick = renderPicker;
   $("resetLevel").onclick = () => {
     if (!confirm(`Clear all your answers for HSK ${level}?`)) return;
-    for (const w of Object.keys(vocab[level])) delete answers[w];
-    save();
+    const words = Object.keys(vocab[level]).filter(w => w in answers);
+    for (const w of words) delete answers[w];
+    save(words);
     startLevel(level);
   };
 
@@ -332,6 +388,156 @@
     catch { prompt("Copy this text:", text); }
     setTimeout(() => $("copyBtn").textContent = "Copy as text", 1500);
   };
+
+  // ---------- Cloud sync (Firebase) ----------
+  // Signed out, the app works from localStorage only. Signed in, answers live in the
+  // Firestore document users/{uid} as { answers: { "<traditional>": "yes" | "no" } },
+  // and localStorage is a local copy of it.
+  const FIREBASE_VERSION = "12.19.0";
+  const firebaseConfig = {
+    apiKey: "AIzaSyDKa-3KUxp9ss2tGw4pPs6Tj9PIHvH5Ltc",
+    authDomain: "chinese-practice-ea244.firebaseapp.com",
+    projectId: "chinese-practice-ea244",
+    storageBucket: "chinese-practice-ea244.firebasestorage.app",
+    messagingSenderId: "438319470265",
+    appId: "1:438319470265:web:4af32b6f7491006bdb2d68",
+  };
+  const SYNCED_KEY = "hskvocab.syncedUid";   // uid whose data this browser's copy mirrors
+  const PENDING_KEY = "hskvocab.pending";    // words changed locally but not yet acknowledged by the server
+
+  let cloud = null;        // { fs, ref, unsub } while signed in
+  let pending = new Set(loadPending());
+  let flushTimer = null, flushing = false;
+
+  function loadPending() {
+    try { return JSON.parse(localStorage.getItem(PENDING_KEY)) || []; } catch { return []; }
+  }
+  function savePending() {
+    try { localStorage.setItem(PENDING_KEY, JSON.stringify([...pending])); } catch {}
+  }
+  function setStatus(text) { $("syncStatus").textContent = text; }
+
+  function scheduleFlush() {
+    clearTimeout(flushTimer);
+    flushTimer = setTimeout(flush, 800);
+  }
+
+  async function flush() {
+    if (!cloud || flushing || !pending.size) return;
+    flushing = true;
+    const { fs, ref } = cloud;
+    const sent = {}, patch = {};
+    for (const w of pending) {
+      sent[w] = answers[w] ?? null;
+      patch[w] = answers[w] ?? fs.deleteField();
+    }
+    setStatus(navigator.onLine ? `Saving…` : `Offline, will sync later`);
+    try {
+      await fs.setDoc(ref, { answers: patch }, { merge: true });
+      // Only clear words that haven't changed again while the write was in flight.
+      for (const w of Object.keys(sent)) if ((answers[w] ?? null) === sent[w]) pending.delete(w);
+      savePending();
+      if (cloud) setStatus(`Synced`);
+    } catch (err) {
+      console.error(err);
+      if (cloud) setStatus(`Sync error: ${err.code || err.message}`);
+    } finally {
+      flushing = false;
+      if (pending.size) scheduleFlush();
+    }
+  }
+
+  function refreshView() {
+    if (!Object.keys(vocab).length) return;
+    if (!$("picker").classList.contains("hidden")) renderPicker();
+    else if (!$("quiz").classList.contains("hidden")) updateStats();
+    else if (!$("dump").classList.contains("hidden")) renderDump();
+  }
+
+  function onRemote(snap, uid) {
+    if (snap.metadata.hasPendingWrites) return;   // our own write echoing back; wait for the server copy
+    const firstTime = localStorage.getItem(SYNCED_KEY) !== uid;
+    if (firstTime && snap.metadata.fromCache) return;   // need the real server copy to merge with
+    const remote = (snap.exists() && snap.data().answers) || {};
+    if (firstTime) {
+      // First sign-in in this browser: merge. Cloud answers win; local-only answers get uploaded.
+      const localOnly = Object.keys(answers).filter(w => !(w in remote));
+      answers = { ...answers, ...remote };
+      try { localStorage.setItem(SYNCED_KEY, uid); } catch {}
+      save(localOnly);
+    } else {
+      // Cloud is the source of truth, except for local changes not yet saved there.
+      const keep = {};
+      for (const w of pending) keep[w] = answers[w];
+      answers = { ...remote };
+      for (const [w, v] of Object.entries(keep)) { if (v) answers[w] = v; else delete answers[w]; }
+      save();
+    }
+    if (!pending.size) setStatus(`Synced`);
+    refreshView();
+  }
+
+  async function initCloud() {
+    const base = `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/`;
+    const [{ initializeApp }, authMod, fs] = await Promise.all([
+      import(base + "firebase-app.js"),
+      import(base + "firebase-auth.js"),
+      import(base + "firebase-firestore.js"),
+    ]);
+    const app = initializeApp(firebaseConfig);
+    const auth = authMod.getAuth(app);
+    let db;
+    try {
+      db = fs.initializeFirestore(app, {
+        localCache: fs.persistentLocalCache({ tabManager: fs.persistentMultipleTabManager() }),
+      });
+    } catch { db = fs.getFirestore(app); }
+
+    $("signIn").onclick = () =>
+      authMod.signInWithPopup(auth, new authMod.GoogleAuthProvider()).catch(err => {
+        if (err.code !== "auth/popup-closed-by-user" && err.code !== "auth/cancelled-popup-request")
+          setStatus(`Sign-in failed: ${err.code || err.message}`);
+      });
+    $("signOut").onclick = async () => {
+      await Promise.race([flush(), new Promise(r => setTimeout(r, 3000))]);
+      await authMod.signOut(auth);
+    };
+
+    authMod.onAuthStateChanged(auth, user => {
+      if (cloud) { cloud.unsub(); cloud = null; }
+      $("signIn").classList.toggle("hidden", !!user);
+      $("signOut").classList.toggle("hidden", !user);
+      $("menuUser").classList.toggle("hidden", !user);
+      $("menuUser").textContent = user ? `Signed in as ${user.email || user.displayName || "you"}` : "";
+      if (!user) {
+        // Keep this browser's copy, but the next sign-in merges again instead of trusting it.
+        try { localStorage.removeItem(SYNCED_KEY); } catch {}
+        pending.clear(); savePending();
+        setStatus("");
+        return;
+      }
+      const ref = fs.doc(db, "users", user.uid);
+      const email = user.email || user.displayName || "Signed in";
+      cloud = { fs, ref, email, unsub: () => {} };
+      setStatus(`Syncing…`);
+      cloud.unsub = fs.onSnapshot(ref, { includeMetadataChanges: true },
+        snap => onRemote(snap, user.uid),
+        err => { console.error(err); setStatus(`Sync error: ${err.code || err.message}`); });
+      if (pending.size) scheduleFlush();
+    });
+  }
+
+  document.addEventListener("visibilitychange", () => { if (document.hidden) flush(); });
+  window.addEventListener("online", () => { if (pending.size) scheduleFlush(); });
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(err => console.warn("Offline support unavailable:", err));
+  }
+
+  initCloud().catch(err => {
+    console.error(err);
+    setStatus("Sync unavailable");
+  });
 
   // ---------- Boot ----------
   fetch("hsk3_vocab.json")
