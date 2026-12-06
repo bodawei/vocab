@@ -106,6 +106,7 @@
         <div id="menuList" class="menu-list hidden" role="menu">
           <div id="menuUser" class="menu-note hidden"></div>
           <button role="menuitem" id="dumpBtn">Dump unknown words</button>
+          <button role="menuitem" id="pruneBtn" title="Delete saved answers for words no longer in any level">Remove retired words…</button>
           <button role="menuitem" id="resetLevel" class="danger hidden">Reset this level…</button>
           <button role="menuitem" id="signOut" class="hidden">Sign out</button>
         </div>
@@ -333,6 +334,21 @@
     for (const w of words) delete answers[w];
     save(words);
     startLevel(level);
+  };
+
+  // Deletes saved answers (locally and in the cloud) for words that are no longer
+  // in any level, e.g. archaic variant glyphs dropped from hsk3_vocab.json.
+  $("pruneBtn").onclick = () => {
+    if (!Object.keys(vocab).length) return;
+    const live = new Set(Object.values(vocab).flatMap(Object.keys));
+    const stale = Object.keys(answers).filter(w => !live.has(w));
+    if (!stale.length) { alert("All your saved answers are for words still in the list."); return; }
+    const sample = stale.slice(0, 40).join(" ") + (stale.length > 40 ? " …" : "");
+    if (!confirm(`Remove ${stale.length} saved answer${stale.length === 1 ? "" : "s"} for words no longer in the list?\n\n${sample}`)) return;
+    for (const w of stale) delete answers[w];
+    save(stale);
+    history = history.filter(h => live.has(h.word));
+    refreshView();
   };
 
   document.addEventListener("keydown", e => {

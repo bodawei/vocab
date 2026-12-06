@@ -44,6 +44,42 @@ def build(entries):
             if keep:
                 item["readings"] = keep
         out["7-9" if n == 7 else str(n)] = level
+    return prune_variants(out)
+
+
+# Alternate forms that CC-CEDICT calls "variant of" but that are still in everyday
+# use in Taiwan or Hong Kong, so prune_variants keeps entries written with them.
+KEEP_VARIANT_CHARS = set("盃剋墻揹唸綫羣証鍾噁闇閑凈弔蘇舖蓆輓搾霑竪綉鈎銹彫")
+
+
+def prune_variants(out):
+    """Drop traditional keys that are archaic variant glyphs (e.g. 咊 for 和) or a
+    simplified character posing as traditional (e.g. 从 next to 從).
+
+    A key is dropped when another key in the same level has the same simplified
+    form, its meanings say "variant of", and it contains a character that no
+    non-variant key in any level uses (other than KEEP_VARIANT_CHARS).
+    """
+    candidates = set()
+    for lv, words in out.items():
+        groups = {}
+        for trad, item in words.items():
+            groups.setdefault(item["simplified"], []).append(trad)
+        for trads in groups.values():
+            if len(trads) < 2:
+                continue
+            for trad in trads:
+                meanings = [m for r in words[trad]["readings"] for m in r["meanings"]]
+                if any("variant of" in m for m in meanings):
+                    candidates.add((lv, trad))
+    primary = {c for lv, words in out.items() for trad in words
+               if (lv, trad) not in candidates for c in trad}
+    for lv, words in out.items():
+        for trad in [t for t in words if (lv, t) in candidates]:
+            if any(c not in primary and c not in KEEP_VARIANT_CHARS for c in trad):
+                simp = words[trad]["simplified"]
+                if sum(1 for it in words.values() if it["simplified"] == simp) > 1:
+                    del words[trad]
     return out
 
 

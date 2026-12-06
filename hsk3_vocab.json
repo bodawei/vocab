@@ -200,17 +200,6 @@
         }
       ]
     },
-    "幇": {
-      "simplified": "帮",
-      "readings": [
-        {
-          "pinyin": "bāng",
-          "meanings": [
-            "old variant of 帮"
-          ]
-        }
-      ]
-    },
     "幫": {
       "simplified": "帮",
       "readings": [
@@ -868,17 +857,6 @@
             "sequence",
             "hypo- (chemistry)",
             "classifier for enumerated events: time"
-          ]
-        }
-      ]
-    },
-    "从": {
-      "simplified": "从",
-      "readings": [
-        {
-          "pinyin": "cóng",
-          "meanings": [
-            "variant of 从"
           ]
         }
       ]
@@ -1806,17 +1784,6 @@
         }
       ]
     },
-    "乹": {
-      "simplified": "干",
-      "readings": [
-        {
-          "pinyin": "gān",
-          "meanings": [
-            "old variant of 干"
-          ]
-        }
-      ]
-    },
     "乾": {
       "simplified": "干",
       "readings": [
@@ -2386,17 +2353,6 @@
         }
       ]
     },
-    "咊": {
-      "simplified": "和",
-      "readings": [
-        {
-          "pinyin": "hé",
-          "meanings": [
-            "old variant of 和"
-          ]
-        }
-      ]
-    },
     "和": {
       "simplified": "和",
       "readings": [
@@ -2439,18 +2395,6 @@
             "to blend",
             "classifier for rinses of clothes",
             "classifier for boilings of medicinal herbs"
-          ]
-        }
-      ]
-    },
-    "龢": {
-      "simplified": "和",
-      "readings": [
-        {
-          "pinyin": "hé",
-          "meanings": [
-            "old variant of 和",
-            "harmonious"
           ]
         }
       ]
@@ -2540,20 +2484,6 @@
             "to spend (money, time)",
             "(coll.) lecherous",
             "lustful"
-          ]
-        }
-      ]
-    },
-    "蘤": {
-      "simplified": "花",
-      "readings": [
-        {
-          "pinyin": "huā",
-          "meanings": [
-            "variant of 花",
-            "flower",
-            "blossom",
-            "also pr. [wěi]"
           ]
         }
       ]
@@ -3246,22 +3176,6 @@
           "meanings": [
             "to see",
             "to catch sight of"
-          ]
-        }
-      ]
-    },
-    "攷": {
-      "simplified": "考",
-      "readings": [
-        {
-          "pinyin": "kǎo",
-          "meanings": [
-            "to beat",
-            "to hit",
-            "variant of 考",
-            "to inspect",
-            "to test",
-            "to take an exam"
           ]
         }
       ]
@@ -4115,17 +4029,6 @@
         }
       ]
     },
-    "㧱": {
-      "simplified": "拿",
-      "readings": [
-        {
-          "pinyin": "ná",
-          "meanings": [
-            "old variant of 拿"
-          ]
-        }
-      ]
-    },
     "拿": {
       "simplified": "拿",
       "readings": [
@@ -4325,18 +4228,6 @@
             "breast",
             "milk",
             "to breastfeed"
-          ]
-        }
-      ]
-    },
-    "嬭": {
-      "simplified": "奶",
-      "readings": [
-        {
-          "pinyin": "nǎi",
-          "meanings": [
-            "mother",
-            "variant of 奶"
           ]
         }
       ]
@@ -4541,19 +4432,6 @@
           "pinyin": "nián",
           "meanings": [
             "year"
-          ]
-        }
-      ]
-    },
-    "秊": {
-      "simplified": "年",
-      "readings": [
-        {
-          "pinyin": "nián",
-          "meanings": [
-            "grain",
-            "harvest (old)",
-            "variant of 年"
           ]
         }
       ]
@@ -5674,18 +5552,6 @@
         }
       ]
     },
-    "嵗": {
-      "simplified": "岁",
-      "readings": [
-        {
-          "pinyin": "suì",
-          "meanings": [
-            "variant of 岁, year",
-            "years old"
-          ]
-        }
-      ]
-    },
     "歲": {
       "simplified": "岁",
       "readings": [
@@ -6397,17 +6263,6 @@
             "primary school student",
             "schoolchild",
             "(fig.) beginner"
-          ]
-        }
-      ]
-    },
-    "咲": {
-      "simplified": "笑",
-      "readings": [
-        {
-          "pinyin": "xiào",
-          "meanings": [
-            "old variant of 笑"
           ]
         }
       ]
@@ -7696,17 +7551,6 @@
         }
       ]
     },
-    "㝡": {
-      "simplified": "最",
-      "readings": [
-        {
-          "pinyin": "zuì",
-          "meanings": [
-            "variant of 最"
-          ]
-        }
-      ]
-    },
     "最": {
       "simplified": "最",
       "readings": [
@@ -8257,17 +8101,6 @@
         }
       ]
     },
-    "徧": {
-      "simplified": "遍",
-      "readings": [
-        {
-          "pinyin": "biàn",
-          "meanings": [
-            "variant of 遍"
-          ]
-        }
-      ]
-    },
     "遍": {
       "simplified": "遍",
       "readings": [
@@ -8570,17 +8403,6 @@
             "to participate",
             "to take part",
             "to join"
-          ]
-        }
-      ]
-    },
-    "艸": {
-      "simplified": "草",
-      "readings": [
-        {
-          "pinyin": "cǎo",
-          "meanings": [
-            "variant of 草"
           ]
         }
       ]
@@ -8935,17 +8757,6 @@
         }
       ]
     },
-    "舩": {
-      "simplified": "船",
-      "readings": [
-        {
-          "pinyin": "chuán",
-          "meanings": [
-            "variant of 船"
-          ]
-        }
-      ]
-    },
     "船": {
       "simplified": "船",
       "readings": [
@@ -8995,17 +8806,6 @@
           "pinyin": "chūn tiān",
           "meanings": [
             "spring (season)"
-          ]
-        }
-      ]
-    },
-    "䛐": {
-      "simplified": "词",
-      "readings": [
-        {
-          "pinyin": "cí",
-          "meanings": [
-            "old variant of 词"
           ]
         }
       ]
@@ -11414,18 +11214,6 @@
         }
       ]
     },
-    "叚": {
-      "simplified": "假",
-      "readings": [
-        {
-          "pinyin": "jiǎ",
-          "meanings": [
-            "variant of 假",
-            "to borrow"
-          ]
-        }
-      ]
-    },
     "假期": {
       "simplified": "假期",
       "readings": [
@@ -12039,17 +11827,6 @@
             "will",
             "shall",
             "to be going to"
-          ]
-        }
-      ]
-    },
-    "擧": {
-      "simplified": "举",
-      "readings": [
-        {
-          "pinyin": "jǔ",
-          "meanings": [
-            "variant of 举"
           ]
         }
       ]
@@ -12893,17 +12670,6 @@
         }
       ]
     },
-    "㽞": {
-      "simplified": "留",
-      "readings": [
-        {
-          "pinyin": "liú",
-          "meanings": [
-            "old variant of 留"
-          ]
-        }
-      ]
-    },
     "留": {
       "simplified": "留",
       "readings": [
@@ -13548,17 +13314,6 @@
           "pinyin": "pái qiú",
           "meanings": [
             "volleyball"
-          ]
-        }
-      ]
-    },
-    "掽": {
-      "simplified": "碰",
-      "readings": [
-        {
-          "pinyin": "pèng",
-          "meanings": [
-            "variant of 碰"
           ]
         }
       ]
@@ -15523,18 +15278,6 @@
         }
       ]
     },
-    "骽": {
-      "simplified": "腿",
-      "readings": [
-        {
-          "pinyin": "tuǐ",
-          "meanings": [
-            "hip bone",
-            "old variant of 腿"
-          ]
-        }
-      ]
-    },
     "外地": {
       "simplified": "外地",
       "readings": [
@@ -15640,17 +15383,6 @@
           "pinyin": "wǎn huì",
           "meanings": [
             "evening party"
-          ]
-        }
-      ]
-    },
-    "㼝": {
-      "simplified": "碗",
-      "readings": [
-        {
-          "pinyin": "wǎn",
-          "meanings": [
-            "variant of 碗"
           ]
         }
       ]
@@ -16182,25 +15914,6 @@
         }
       ]
     },
-    "曏": {
-      "simplified": "向",
-      "readings": [
-        {
-          "pinyin": "xiàng",
-          "meanings": [
-            "variant of 向",
-            "direction",
-            "orientation",
-            "to face",
-            "to turn toward",
-            "to",
-            "towards",
-            "shortly before",
-            "formerly"
-          ]
-        }
-      ]
-    },
     "像": {
       "simplified": "像",
       "readings": [
@@ -16659,18 +16372,6 @@
         }
       ]
     },
-    "葯": {
-      "simplified": "药",
-      "readings": [
-        {
-          "pinyin": "yào",
-          "meanings": [
-            "leaf of the iris",
-            "variant of 药"
-          ]
-        }
-      ]
-    },
     "藥": {
       "simplified": "药",
       "readings": [
@@ -16750,17 +16451,6 @@
           "meanings": [
             "perhaps",
             "maybe"
-          ]
-        }
-      ]
-    },
-    "亱": {
-      "simplified": "夜",
-      "readings": [
-        {
-          "pinyin": "yè",
-          "meanings": [
-            "variant of 夜"
           ]
         }
       ]
@@ -17571,17 +17261,6 @@
         }
       ]
     },
-    "偺": {
-      "simplified": "咱",
-      "readings": [
-        {
-          "pinyin": "zán",
-          "meanings": [
-            "variant of 咱"
-          ]
-        }
-      ]
-    },
     "咱": {
       "simplified": "咱",
       "readings": [
@@ -18026,17 +17705,6 @@
           "meanings": [
             "if only",
             "so long as"
-          ]
-        }
-      ]
-    },
-    "帋": {
-      "simplified": "纸",
-      "readings": [
-        {
-          "pinyin": "zhǐ",
-          "meanings": [
-            "variant of 纸"
           ]
         }
       ]
@@ -22250,17 +21918,6 @@
         }
       ]
     },
-    "筦": {
-      "simplified": "管",
-      "readings": [
-        {
-          "pinyin": "guǎn",
-          "meanings": [
-            "variant of 管"
-          ]
-        }
-      ]
-    },
     "管": {
       "simplified": "管",
       "readings": [
@@ -23950,17 +23607,6 @@
         }
       ]
     },
-    "捄": {
-      "simplified": "救",
-      "readings": [
-        {
-          "pinyin": "jiù",
-          "meanings": [
-            "variant of 救"
-          ]
-        }
-      ]
-    },
     "救": {
       "simplified": "救",
       "readings": [
@@ -24366,18 +24012,6 @@
             "I'm afraid that...",
             "perhaps",
             "maybe"
-          ]
-        }
-      ]
-    },
-    "袴子": {
-      "simplified": "裤子",
-      "readings": [
-        {
-          "pinyin": "kù zi",
-          "meanings": [
-            "variant of 裤子, trousers",
-            "pants"
           ]
         }
       ]
@@ -26000,19 +25634,6 @@
         }
       ]
     },
-    "朞": {
-      "simplified": "期",
-      "readings": [
-        {
-          "pinyin": "qī",
-          "meanings": [
-            "variant of 期",
-            "period",
-            "cycle"
-          ]
-        }
-      ]
-    },
     "期": {
       "simplified": "期",
       "readings": [
@@ -27100,17 +26721,6 @@
         }
       ]
     },
-    "㴱": {
-      "simplified": "深",
-      "readings": [
-        {
-          "pinyin": "shēn",
-          "meanings": [
-            "old variant of 深"
-          ]
-        }
-      ]
-    },
     "深": {
       "simplified": "深",
       "readings": [
@@ -27322,17 +26932,6 @@
           "meanings": [
             "oil",
             "petroleum"
-          ]
-        }
-      ]
-    },
-    "旹": {
-      "simplified": "时",
-      "readings": [
-        {
-          "pinyin": "shí",
-          "meanings": [
-            "old variant of 时"
           ]
         }
       ]
@@ -30670,19 +30269,6 @@
         }
       ]
     },
-    "炤": {
-      "simplified": "照",
-      "readings": [
-        {
-          "pinyin": "zhào",
-          "meanings": [
-            "variant of 照",
-            "to shine",
-            "to illuminate"
-          ]
-        }
-      ]
-    },
     "照": {
       "simplified": "照",
       "readings": [
@@ -32075,17 +31661,6 @@
         }
       ]
     },
-    "晻": {
-      "simplified": "暗",
-      "readings": [
-        {
-          "pinyin": "àn",
-          "meanings": [
-            "variant of 暗"
-          ]
-        }
-      ]
-    },
     "暗": {
       "simplified": "暗",
       "readings": [
@@ -32296,17 +31871,6 @@
           "pinyin": "bò",
           "meanings": [
             "see 荷"
-          ]
-        }
-      ]
-    },
-    "寳": {
-      "simplified": "宝",
-      "readings": [
-        {
-          "pinyin": "bǎo",
-          "meanings": [
-            "variant of 宝"
           ]
         }
       ]
@@ -33727,19 +33291,6 @@
         }
       ]
     },
-    "麤": {
-      "simplified": "粗",
-      "readings": [
-        {
-          "pinyin": "cū",
-          "meanings": [
-            "remote",
-            "distant",
-            "variant of 粗"
-          ]
-        }
-      ]
-    },
     "粗心": {
       "simplified": "粗心",
       "readings": [
@@ -34986,17 +34537,6 @@
         }
       ]
     },
-    "㳒": {
-      "simplified": "法",
-      "readings": [
-        {
-          "pinyin": "fǎ",
-          "meanings": [
-            "variant of 法"
-          ]
-        }
-      ]
-    },
     "法": {
       "simplified": "法",
       "readings": [
@@ -35019,18 +34559,6 @@
             "(Buddhism) dharma",
             "(abbr. for 家) the Legalists",
             "(physics) farad (abbr. for 拉)"
-          ]
-        }
-      ]
-    },
-    "灋": {
-      "simplified": "法",
-      "readings": [
-        {
-          "pinyin": "fǎ",
-          "meanings": [
-            "old variant of 法",
-            "law"
           ]
         }
       ]
@@ -38108,17 +37636,6 @@
         }
       ]
     },
-    "辢": {
-      "simplified": "辣",
-      "readings": [
-        {
-          "pinyin": "là",
-          "meanings": [
-            "old variant of 辣"
-          ]
-        }
-      ]
-    },
     "辣": {
       "simplified": "辣",
       "readings": [
@@ -39195,17 +38712,6 @@
         }
       ]
     },
-    "閙": {
-      "simplified": "闹",
-      "readings": [
-        {
-          "pinyin": "nào",
-          "meanings": [
-            "variant of 闹"
-          ]
-        }
-      ]
-    },
     "鬧": {
       "simplified": "闹",
       "readings": [
@@ -39999,17 +39505,6 @@
         }
       ]
     },
-    "㕁": {
-      "simplified": "却",
-      "readings": [
-        {
-          "pinyin": "què",
-          "meanings": [
-            "old variant of 却"
-          ]
-        }
-      ]
-    },
     "卻": {
       "simplified": "却",
       "readings": [
@@ -40187,29 +39682,6 @@
         }
       ]
     },
-    "繖": {
-      "simplified": "伞",
-      "readings": [
-        {
-          "pinyin": "sǎn",
-          "meanings": [
-            "damask silk",
-            "variant of 伞"
-          ]
-        }
-      ]
-    },
-    "㪚": {
-      "simplified": "散",
-      "readings": [
-        {
-          "pinyin": "sàn",
-          "meanings": [
-            "variant of 散"
-          ]
-        }
-      ]
-    },
     "散": {
       "simplified": "散",
       "readings": [
@@ -40283,17 +39755,6 @@
           "meanings": [
             "tint; coloring; coloration",
             "(fig.) flavor; character"
-          ]
-        }
-      ]
-    },
-    "晒": {
-      "simplified": "晒",
-      "readings": [
-        {
-          "pinyin": "shài",
-          "meanings": [
-            "variant of 晒"
           ]
         }
       ]
@@ -40658,17 +40119,6 @@
           "meanings": [
             "bard",
             "poet"
-          ]
-        }
-      ]
-    },
-    "溼": {
-      "simplified": "湿",
-      "readings": [
-        {
-          "pinyin": "shī",
-          "meanings": [
-            "variant of 湿"
           ]
         }
       ]
@@ -42597,17 +42047,6 @@
         }
       ]
     },
-    "尟": {
-      "simplified": "鲜",
-      "readings": [
-        {
-          "pinyin": "xiǎn",
-          "meanings": [
-            "variant of 鲜"
-          ]
-        }
-      ]
-    },
     "鮮": {
       "simplified": "鲜",
       "readings": [
@@ -42627,18 +42066,6 @@
           "meanings": [
             "few",
             "rare"
-          ]
-        }
-      ]
-    },
-    "鱻": {
-      "simplified": "鲜",
-      "readings": [
-        {
-          "pinyin": "xiān",
-          "meanings": [
-            "fish",
-            "old variant of 鲜"
           ]
         }
       ]
@@ -45462,17 +44889,6 @@
         }
       ]
     },
-    "㟁": {
-      "simplified": "岸",
-      "readings": [
-        {
-          "pinyin": "àn",
-          "meanings": [
-            "variant of 岸"
-          ]
-        }
-      ]
-    },
     "岸": {
       "simplified": "岸",
       "readings": [
@@ -47328,17 +46744,6 @@
           "meanings": [
             "from within",
             "therefrom"
-          ]
-        }
-      ]
-    },
-    "脃": {
-      "simplified": "脆",
-      "readings": [
-        {
-          "pinyin": "cuì",
-          "meanings": [
-            "old variant of 脆"
           ]
         }
       ]
@@ -49319,17 +48724,6 @@
             "ancient",
             "old",
             "age-old"
-          ]
-        }
-      ]
-    },
-    "皷": {
-      "simplified": "鼓",
-      "readings": [
-        {
-          "pinyin": "gǔ",
-          "meanings": [
-            "old variant of 鼓"
           ]
         }
       ]
@@ -52103,17 +51497,6 @@
         }
       ]
     },
-    "冐": {
-      "simplified": "冒",
-      "readings": [
-        {
-          "pinyin": "mào",
-          "meanings": [
-            "old variant of 冒"
-          ]
-        }
-      ]
-    },
     "冒": {
       "simplified": "冒",
       "readings": [
@@ -52592,17 +51975,6 @@
         }
       ]
     },
-    "㬉": {
-      "simplified": "暖",
-      "readings": [
-        {
-          "pinyin": "nuǎn",
-          "meanings": [
-            "old variant of 暖"
-          ]
-        }
-      ]
-    },
     "暖": {
       "simplified": "暖",
       "readings": [
@@ -52866,18 +52238,6 @@
         }
       ]
     },
-    "疋": {
-      "simplified": "匹",
-      "readings": [
-        {
-          "pinyin": "pǐ",
-          "meanings": [
-            "variant of 匹",
-            "classifier for cloth: bolt"
-          ]
-        }
-      ]
-    },
     "騙": {
       "simplified": "骗",
       "readings": [
@@ -53023,17 +52383,6 @@
             "to discuss",
             "comment",
             "commentary"
-          ]
-        }
-      ]
-    },
-    "凴": {
-      "simplified": "凭",
-      "readings": [
-        {
-          "pinyin": "píng",
-          "meanings": [
-            "variant of 凭"
           ]
         }
       ]
@@ -53367,19 +52716,6 @@
             "to substitute for another person in a test",
             "to knock",
             "classifier for rifle shots"
-          ]
-        }
-      ]
-    },
-    "鎗": {
-      "simplified": "枪",
-      "readings": [
-        {
-          "pinyin": "qiāng",
-          "meanings": [
-            "variant of 枪",
-            "rifle",
-            "spear"
           ]
         }
       ]
@@ -53758,22 +53094,6 @@
             "to make a detour",
             "to confuse",
             "to perplex"
-          ]
-        }
-      ]
-    },
-    "遶": {
-      "simplified": "绕",
-      "readings": [
-        {
-          "pinyin": "rào",
-          "meanings": [
-            "variant of 绕, to rotate around",
-            "to spiral",
-            "to move around",
-            "to go round (an obstacle)",
-            "to by-pass",
-            "to make a detour"
           ]
         }
       ]
@@ -54214,17 +53534,6 @@
         }
       ]
     },
-    "虵": {
-      "simplified": "蛇",
-      "readings": [
-        {
-          "pinyin": "shé",
-          "meanings": [
-            "variant of 蛇"
-          ]
-        }
-      ]
-    },
     "蛇": {
       "simplified": "蛇",
       "readings": [
@@ -54296,17 +53605,6 @@
           "meanings": [
             "community",
             "neighborhood"
-          ]
-        }
-      ]
-    },
-    "䠶": {
-      "simplified": "射",
-      "readings": [
-        {
-          "pinyin": "shè",
-          "meanings": [
-            "old variant of 射"
           ]
         }
       ]
@@ -55758,17 +55056,6 @@
         }
       ]
     },
-    "兎": {
-      "simplified": "兔",
-      "readings": [
-        {
-          "pinyin": "tù",
-          "meanings": [
-            "variant of 兔"
-          ]
-        }
-      ]
-    },
     "兔": {
       "simplified": "兔",
       "readings": [
@@ -56197,17 +55484,6 @@
           "pinyin": "xǐ jù",
           "meanings": [
             "comedy"
-          ]
-        }
-      ]
-    },
-    "戯": {
-      "simplified": "戏",
-      "readings": [
-        {
-          "pinyin": "xì",
-          "meanings": [
-            "variant of 戏"
           ]
         }
       ]
@@ -57923,19 +57199,6 @@
           "meanings": [
             "to blame",
             "(bound form) resentment; hatred; grudge"
-          ]
-        }
-      ]
-    },
-    "愿": {
-      "simplified": "愿",
-      "readings": [
-        {
-          "pinyin": "yuàn",
-          "meanings": [
-            "honest",
-            "prudent",
-            "variant of 愿"
           ]
         }
       ]
@@ -60059,19 +59322,6 @@
         }
       ]
     },
-    "偪": {
-      "simplified": "逼",
-      "readings": [
-        {
-          "pinyin": "bī",
-          "meanings": [
-            "variant of 逼",
-            "to compel",
-            "to pressure"
-          ]
-        }
-      ]
-    },
     "逼": {
       "simplified": "逼",
       "readings": [
@@ -60628,17 +59878,6 @@
           "meanings": [
             "to accept",
             "to adopt"
-          ]
-        }
-      ]
-    },
-    "跴": {
-      "simplified": "踩",
-      "readings": [
-        {
-          "pinyin": "cǎi",
-          "meanings": [
-            "variant of 踩"
           ]
         }
       ]
@@ -62207,17 +61446,6 @@
         }
       ]
     },
-    "㠀": {
-      "simplified": "岛",
-      "readings": [
-        {
-          "pinyin": "dǎo",
-          "meanings": [
-            "variant of 岛"
-          ]
-        }
-      ]
-    },
     "島": {
       "simplified": "岛",
       "readings": [
@@ -62615,19 +61843,6 @@
             "to hold sth level with both hands",
             "to carry",
             "regular"
-          ]
-        }
-      ]
-    },
-    "耑": {
-      "simplified": "端",
-      "readings": [
-        {
-          "pinyin": "duān",
-          "meanings": [
-            "old variant of 端",
-            "start",
-            "origin"
           ]
         }
       ]
@@ -63239,18 +62454,6 @@
           "pinyin": "fú",
           "meanings": [
             "seemingly"
-          ]
-        }
-      ]
-    },
-    "髴": {
-      "simplified": "佛",
-      "readings": [
-        {
-          "pinyin": "fú",
-          "meanings": [
-            "(female) head ornament",
-            "variant of 佛"
           ]
         }
       ]
@@ -64817,19 +64020,6 @@
         }
       ]
     },
-    "譭": {
-      "simplified": "毁",
-      "readings": [
-        {
-          "pinyin": "huǐ",
-          "meanings": [
-            "variant of 毁",
-            "to defame",
-            "to slander"
-          ]
-        }
-      ]
-    },
     "會見": {
       "simplified": "会见",
       "readings": [
@@ -65968,17 +65158,6 @@
         }
       ]
     },
-    "㨿": {
-      "simplified": "据",
-      "readings": [
-        {
-          "pinyin": "jù",
-          "meanings": [
-            "variant of 据"
-          ]
-        }
-      ]
-    },
     "据": {
       "simplified": "据",
       "readings": [
@@ -66388,17 +65567,6 @@
         }
       ]
     },
-    "肎": {
-      "simplified": "肯",
-      "readings": [
-        {
-          "pinyin": "kěn",
-          "meanings": [
-            "old variant of 肯"
-          ]
-        }
-      ]
-    },
     "肯": {
       "simplified": "肯",
       "readings": [
@@ -66535,17 +65703,6 @@
         }
       ]
     },
-    "濶": {
-      "simplified": "阔",
-      "readings": [
-        {
-          "pinyin": "kuò",
-          "meanings": [
-            "variant of 阔"
-          ]
-        }
-      ]
-    },
     "闊": {
       "simplified": "阔",
       "readings": [
@@ -66649,17 +65806,6 @@
           "pinyin": "lán tiān",
           "meanings": [
             "blue sky"
-          ]
-        }
-      ]
-    },
-    "嬾": {
-      "simplified": "懒",
-      "readings": [
-        {
-          "pinyin": "lǎn",
-          "meanings": [
-            "variant of 懒"
           ]
         }
       ]
@@ -70100,17 +69246,6 @@
         }
       ]
     },
-    "䠀": {
-      "simplified": "趟",
-      "readings": [
-        {
-          "pinyin": "tāng",
-          "meanings": [
-            "old variant of 趟"
-          ]
-        }
-      ]
-    },
     "趟": {
       "simplified": "趟",
       "readings": [
@@ -70691,17 +69826,6 @@
             "to entrust",
             "to be entrusted with",
             "to act as trustee"
-          ]
-        }
-      ]
-    },
-    "拕": {
-      "simplified": "拖",
-      "readings": [
-        {
-          "pinyin": "tuō",
-          "meanings": [
-            "variant of 拖"
           ]
         }
       ]
@@ -72168,17 +71292,6 @@
         }
       ]
     },
-    "埜": {
-      "simplified": "野",
-      "readings": [
-        {
-          "pinyin": "yě",
-          "meanings": [
-            "old variant of 野"
-          ]
-        }
-      ]
-    },
     "野": {
       "simplified": "野",
       "readings": [
@@ -72479,17 +71592,6 @@
             "aspiration",
             "wish (for)",
             "desire"
-          ]
-        }
-      ]
-    },
-    "囙": {
-      "simplified": "因",
-      "readings": [
-        {
-          "pinyin": "yīn",
-          "meanings": [
-            "old variant of 因"
           ]
         }
       ]
@@ -72876,20 +71978,6 @@
         }
       ]
     },
-    "于": {
-      "simplified": "于",
-      "readings": [
-        {
-          "pinyin": "yú",
-          "meanings": [
-            "to go",
-            "to take",
-            "sentence-final interrogative particle",
-            "variant of 于"
-          ]
-        }
-      ]
-    },
     "於": {
       "simplified": "于",
       "readings": [
@@ -73246,17 +72334,6 @@
             "workings",
             "activities (usu. of an organization)",
             "thread (computing)"
-          ]
-        }
-      ]
-    },
-    "襍": {
-      "simplified": "杂",
-      "readings": [
-        {
-          "pinyin": "zá",
-          "meanings": [
-            "variant of 杂"
           ]
         }
       ]
@@ -74341,17 +73418,6 @@
         }
       ]
     },
-    "煑": {
-      "simplified": "煮",
-      "readings": [
-        {
-          "pinyin": "zhǔ",
-          "meanings": [
-            "variant of 煮"
-          ]
-        }
-      ]
-    },
     "煮": {
       "simplified": "煮",
       "readings": [
@@ -74752,17 +73818,6 @@
           "meanings": [
             "father's mother",
             "paternal grandmother"
-          ]
-        }
-      ]
-    },
-    "鑚": {
-      "simplified": "钻",
-      "readings": [
-        {
-          "pinyin": "zuàn",
-          "meanings": [
-            "variant of 钻"
           ]
         }
       ]
@@ -76867,18 +75922,6 @@
           "pinyin": "bēng kuì",
           "meanings": [
             "to collapse; to crumble; to fall apart"
-          ]
-        }
-      ]
-    },
-    "綳": {
-      "simplified": "绷",
-      "readings": [
-        {
-          "pinyin": "bēng",
-          "meanings": [
-            "variant of 绷",
-            "variant of 绷"
           ]
         }
       ]
@@ -80362,19 +79405,6 @@
         }
       ]
     },
-    "撦": {
-      "simplified": "扯",
-      "readings": [
-        {
-          "pinyin": "chě",
-          "meanings": [
-            "variant of 扯",
-            "to pull",
-            "to tear"
-          ]
-        }
-      ]
-    },
     "徹夜": {
       "simplified": "彻夜",
       "readings": [
@@ -82499,17 +81529,6 @@
         }
       ]
     },
-    "剏": {
-      "simplified": "创",
-      "readings": [
-        {
-          "pinyin": "chuàng",
-          "meanings": [
-            "variant of 创"
-          ]
-        }
-      ]
-    },
     "創": {
       "simplified": "创",
       "readings": [
@@ -82702,18 +81721,6 @@
         }
       ]
     },
-    "惷": {
-      "simplified": "蠢",
-      "readings": [
-        {
-          "pinyin": "chǔn",
-          "meanings": [
-            "variant of 蠢",
-            "stupid"
-          ]
-        }
-      ]
-    },
     "蠢": {
       "simplified": "蠢",
       "readings": [
@@ -82805,17 +81812,6 @@
           "meanings": [
             "kindly",
             "benevolent (often of older person)"
-          ]
-        }
-      ]
-    },
-    "辤": {
-      "simplified": "辞",
-      "readings": [
-        {
-          "pinyin": "cí",
-          "meanings": [
-            "old variant of 辞"
           ]
         }
       ]
@@ -86210,17 +85206,6 @@
         }
       ]
     },
-    "曡": {
-      "simplified": "叠",
-      "readings": [
-        {
-          "pinyin": "dié",
-          "meanings": [
-            "variant of 叠"
-          ]
-        }
-      ]
-    },
     "疊": {
       "simplified": "叠",
       "readings": [
@@ -87661,17 +86646,6 @@
         }
       ]
     },
-    "䳘": {
-      "simplified": "鹅",
-      "readings": [
-        {
-          "pinyin": "é",
-          "meanings": [
-            "variant of 鹅"
-          ]
-        }
-      ]
-    },
     "鵝": {
       "simplified": "鹅",
       "readings": [
@@ -88290,17 +87264,6 @@
         }
       ]
     },
-    "㠶": {
-      "simplified": "帆",
-      "readings": [
-        {
-          "pinyin": "fān",
-          "meanings": [
-            "variant of 帆"
-          ]
-        }
-      ]
-    },
     "帆": {
       "simplified": "帆",
       "readings": [
@@ -88309,19 +87272,6 @@
           "meanings": [
             "sail",
             "Taiwan pr. [fán], except 布 canvas"
-          ]
-        }
-      ]
-    },
-    "颿": {
-      "simplified": "帆",
-      "readings": [
-        {
-          "pinyin": "fān",
-          "meanings": [
-            "to gallop",
-            "Taiwan pr. [fán]",
-            "variant of 帆"
           ]
         }
       ]
@@ -89208,18 +88158,6 @@
             "crippled",
             "abandoned",
             "waste"
-          ]
-        }
-      ]
-    },
-    "癈": {
-      "simplified": "废",
-      "readings": [
-        {
-          "pinyin": "fèi",
-          "meanings": [
-            "variant of 废",
-            "disabled"
           ]
         }
       ]
@@ -90561,17 +89499,6 @@
           "pinyin": "fù yǒu",
           "meanings": [
             "to be responsible for"
-          ]
-        }
-      ]
-    },
-    "坿": {
-      "simplified": "附",
-      "readings": [
-        {
-          "pinyin": "fù",
-          "meanings": [
-            "variant of 附"
           ]
         }
       ]
@@ -95943,18 +94870,6 @@
         }
       ]
     },
-    "覈": {
-      "simplified": "核",
-      "readings": [
-        {
-          "pinyin": "hé",
-          "meanings": [
-            "variant of 核",
-            "to investigate"
-          ]
-        }
-      ]
-    },
     "核電站": {
       "simplified": "核电站",
       "readings": [
@@ -96912,17 +95827,6 @@
         }
       ]
     },
-    "䊀": {
-      "simplified": "糊",
-      "readings": [
-        {
-          "pinyin": "hú",
-          "meanings": [
-            "variant of 糊"
-          ]
-        }
-      ]
-    },
     "糊": {
       "simplified": "糊",
       "readings": [
@@ -97843,17 +96747,6 @@
         }
       ]
     },
-    "㨪": {
-      "simplified": "晃",
-      "readings": [
-        {
-          "pinyin": "huǎng",
-          "meanings": [
-            "variant of 晃"
-          ]
-        }
-      ]
-    },
     "晃": {
       "simplified": "晃",
       "readings": [
@@ -98298,17 +97191,6 @@
           "meanings": [
             "all over",
             "from head to foot"
-          ]
-        }
-      ]
-    },
-    "䰟": {
-      "simplified": "魂",
-      "readings": [
-        {
-          "pinyin": "hún",
-          "meanings": [
-            "old variant of 魂"
           ]
         }
       ]
@@ -100988,17 +99870,6 @@
         }
       ]
     },
-    "姜": {
-      "simplified": "姜",
-      "readings": [
-        {
-          "pinyin": "jiāng",
-          "meanings": [
-            "variant of 姜"
-          ]
-        }
-      ]
-    },
     "薑": {
       "simplified": "姜",
       "readings": [
@@ -101998,17 +100869,6 @@
           "pinyin": "jié yī suō shí",
           "meanings": [
             "to save on food and clothing (idiom); to live frugally"
-          ]
-        }
-      ]
-    },
-    "刦": {
-      "simplified": "劫",
-      "readings": [
-        {
-          "pinyin": "jié",
-          "meanings": [
-            "variant of 劫"
           ]
         }
       ]
@@ -104629,17 +103489,6 @@
             "well-distributed",
             "homogeneous",
             "well-proportioned (figure, body etc)"
-          ]
-        }
-      ]
-    },
-    "㑺": {
-      "simplified": "俊",
-      "readings": [
-        {
-          "pinyin": "jùn",
-          "meanings": [
-            "old variant of 俊"
           ]
         }
       ]
@@ -110156,17 +109005,6 @@
         }
       ]
     },
-    "臝": {
-      "simplified": "裸",
-      "readings": [
-        {
-          "pinyin": "luǒ",
-          "meanings": [
-            "variant of 裸"
-          ]
-        }
-      ]
-    },
     "裸": {
       "simplified": "裸",
       "readings": [
@@ -110249,18 +109087,6 @@
             "to fall",
             "to drop",
             "to land (of projectile)"
-          ]
-        }
-      ]
-    },
-    "蔴": {
-      "simplified": "麻",
-      "readings": [
-        {
-          "pinyin": "má",
-          "meanings": [
-            "variant of 麻",
-            "hemp"
           ]
         }
       ]
@@ -112432,17 +111258,6 @@
         }
       ]
     },
-    "畂": {
-      "simplified": "亩",
-      "readings": [
-        {
-          "pinyin": "mǔ",
-          "meanings": [
-            "old variant of 亩"
-          ]
-        }
-      ]
-    },
     "畝": {
       "simplified": "亩",
       "readings": [
@@ -112675,19 +111490,6 @@
             "canopy or tent",
             "headquarters of a general",
             "act (of a play)"
-          ]
-        }
-      ]
-    },
-    "幙": {
-      "simplified": "幕",
-      "readings": [
-        {
-          "pinyin": "mù",
-          "meanings": [
-            "old variant of 幕",
-            "curtain",
-            "screen"
           ]
         }
       ]
@@ -113247,21 +112049,6 @@
           "pinyin": "ní tǔ",
           "meanings": [
             "earth; soil; mud; clay"
-          ]
-        }
-      ]
-    },
-    "儗": {
-      "simplified": "拟",
-      "readings": [
-        {
-          "pinyin": "nǐ",
-          "meanings": [
-            "doubtful",
-            "suspicious",
-            "variant of 拟",
-            "to emulate",
-            "to imitate"
           ]
         }
       ]
@@ -114882,17 +113669,6 @@
         }
       ]
     },
-    "飃": {
-      "simplified": "飘",
-      "readings": [
-        {
-          "pinyin": "piāo",
-          "meanings": [
-            "variant of 飘"
-          ]
-        }
-      ]
-    },
     "飄": {
       "simplified": "飘",
       "readings": [
@@ -115876,17 +114652,6 @@
         }
       ]
     },
-    "棊": {
-      "simplified": "棋",
-      "readings": [
-        {
-          "pinyin": "qí",
-          "meanings": [
-            "variant of 棋"
-          ]
-        }
-      ]
-    },
     "棋": {
       "simplified": "棋",
       "readings": [
@@ -116588,17 +115353,6 @@
             "to restrict",
             "to impede",
             "to pin down (enemy troops)"
-          ]
-        }
-      ]
-    },
-    "鈆": {
-      "simplified": "铅",
-      "readings": [
-        {
-          "pinyin": "qiān",
-          "meanings": [
-            "old variant of 铅"
           ]
         }
       ]
@@ -128790,17 +127544,6 @@
         }
       ]
     },
-    "䭾": {
-      "simplified": "驮",
-      "readings": [
-        {
-          "pinyin": "tuó",
-          "meanings": [
-            "variant of 驮"
-          ]
-        }
-      ]
-    },
     "馱": {
       "simplified": "驮",
       "readings": [
@@ -129573,18 +128316,6 @@
             "to gaze (into the distance)",
             "to look towards",
             "towards"
-          ]
-        }
-      ]
-    },
-    "朢": {
-      "simplified": "望",
-      "readings": [
-        {
-          "pinyin": "wàng",
-          "meanings": [
-            "15th day of month (lunar calendar)",
-            "old variant of 望"
           ]
         }
       ]
@@ -133440,17 +132171,6 @@
         }
       ]
     },
-    "衺": {
-      "simplified": "邪",
-      "readings": [
-        {
-          "pinyin": "xié",
-          "meanings": [
-            "old variant of 邪"
-          ]
-        }
-      ]
-    },
     "邪": {
       "simplified": "邪",
       "readings": [
@@ -136436,17 +135156,6 @@
         }
       ]
     },
-    "騐": {
-      "simplified": "验",
-      "readings": [
-        {
-          "pinyin": "yàn",
-          "meanings": [
-            "variant of 验"
-          ]
-        }
-      ]
-    },
     "驗": {
       "simplified": "验",
       "readings": [
@@ -136651,19 +135360,6 @@
           "pinyin": "yǎng",
           "meanings": [
             "oxygen (chemistry)"
-          ]
-        }
-      ]
-    },
-    "痒": {
-      "simplified": "痒",
-      "readings": [
-        {
-          "pinyin": "yǎng",
-          "meanings": [
-            "variant of 痒",
-            "to itch",
-            "to tickle"
           ]
         }
       ]
@@ -138169,17 +136865,6 @@
         }
       ]
     },
-    "㕥": {
-      "simplified": "以",
-      "readings": [
-        {
-          "pinyin": "yǐ",
-          "meanings": [
-            "old variant of 以"
-          ]
-        }
-      ]
-    },
     "以": {
       "simplified": "以",
       "readings": [
@@ -139315,23 +138000,6 @@
         }
       ]
     },
-    "涌": {
-      "simplified": "涌",
-      "readings": [
-        {
-          "pinyin": "chōng",
-          "meanings": [
-            "(used in place names)"
-          ]
-        },
-        {
-          "pinyin": "yǒng",
-          "meanings": [
-            "variant of 涌"
-          ]
-        }
-      ]
-    },
     "湧": {
       "simplified": "涌",
       "readings": [
@@ -140000,18 +138668,6 @@
           "pinyin": "yǒu shàn",
           "meanings": [
             "friendly"
-          ]
-        }
-      ]
-    },
-    "余": {
-      "simplified": "余",
-      "readings": [
-        {
-          "pinyin": "yú",
-          "meanings": [
-            "(literary) I; me",
-            "variant of 余"
           ]
         }
       ]
@@ -141315,18 +139971,6 @@
         }
       ]
     },
-    "蹔": {
-      "simplified": "暂",
-      "readings": [
-        {
-          "pinyin": "zàn",
-          "meanings": [
-            "to scurry",
-            "variant of 暂"
-          ]
-        }
-      ]
-    },
     "讚不絕口": {
       "simplified": "赞不绝口",
       "readings": [
@@ -141431,17 +140075,6 @@
             "to praise",
             "to approve of",
             "to show approval"
-          ]
-        }
-      ]
-    },
-    "塟": {
-      "simplified": "葬",
-      "readings": [
-        {
-          "pinyin": "zàng",
-          "meanings": [
-            "old variant of 葬"
           ]
         }
       ]
@@ -141730,19 +140363,6 @@
             "dregs",
             "bits",
             "dregs (of society)"
-          ]
-        }
-      ]
-    },
-    "牐": {
-      "simplified": "闸",
-      "readings": [
-        {
-          "pinyin": "zhá",
-          "meanings": [
-            "old variant of 闸",
-            "sluice",
-            "lock (on waterway)"
           ]
         }
       ]
@@ -145401,17 +144021,6 @@
           "pinyin": "zhuān zhù",
           "meanings": [
             "to focus; to concentrate; to give one's full attention"
-          ]
-        }
-      ]
-    },
-    "塼": {
-      "simplified": "砖",
-      "readings": [
-        {
-          "pinyin": "zhuān",
-          "meanings": [
-            "variant of 砖"
           ]
         }
       ]

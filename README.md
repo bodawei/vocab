@@ -8,7 +8,9 @@ A single-page app for finding out which HSK vocabulary you already know.
 4. Your answers are saved in your browser's `localStorage`. If you **sign in with Google**, they are also saved to Firebase Firestore (document `users/<your uid>`) and synced across your devices. The first time you sign in on a browser, its existing answers are merged into your cloud copy. When you come back, you only see the words you haven't answered yet.
 5. **Dump unknown** lists every word you answered **No** to, for one level or all levels. You can copy the list as tab-separated text, which pastes cleanly into a spreadsheet or flashcard app.
 
-Other features: keyboard shortcuts (Y / M / N), **Undo last answer**, **Reset this level**, and a **Review my "No" words** pass once a level is finished.
+Other features: keyboard shortcuts (Y / M / N), **Undo last answer**, **Reset this level**, a **Review my "No" words** pass once a level is finished, and **Remove retired words** in the menu, which deletes saved answers (locally and in the cloud) for words that are no longer in any level.
+
+`build_hsk.py` leaves out archaic variant glyphs (for example 咊 for 和) and simplified characters listed as traditional (for example 从 next to 從). It keeps alternate forms that are still in everyday use in Taiwan or Hong Kong, such as 盃 and 綫; these are listed in `KEEP_VARIANT_CHARS`.
 
 ## Files
 
