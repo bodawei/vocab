@@ -181,7 +181,7 @@
   const LEVEL_KEY = "hskvocab.level";
   const $ = id => document.getElementById(id);
 
-  let vocab = {};          // level -> { trad -> {simplified, readings} }
+  let vocab = {};          // level -> { key -> {simplified, traditional, pinyin, pos, meaning} }
   let answers = load();    // trad -> "yes" | "no"
   let level = null;
   let queue = [];          // trad words still to ask in this session
@@ -283,7 +283,7 @@
     } else {
       $("qcard").classList.remove("hidden");
       $("doneCard").classList.add("hidden");
-      $("word").textContent = current;
+      $("word").textContent = vocab[level][current].traditional;
     }
     updateStats();
   }
@@ -294,11 +294,8 @@
 
   function reveal() {
     const e = vocab[level][current];
-    let html = `<div class="simp">Simplified <span lang="zh-Hans">${esc(e.simplified)}</span></div>`;
-    for (const r of e.readings) {
-      html += `<div class="reading"><div class="pinyin">${esc(r.pinyin)}</div><ol>` +
-        r.meanings.map(m => `<li>${esc(m)}</li>`).join("") + `</ol></div>`;
-    }
+    const html = `<div class="simp">Simplified <span lang="zh-Hans">${esc(e.simplified)}</span></div>` +
+      `<div class="reading"><div class="pinyin">${esc(e.pinyin)}</div><ol><li>${esc(e.meaning)}</li></ol></div>`;
     $("details").innerHTML = html;
     $("details").classList.remove("hidden");
     $("maybe").classList.add("hidden");
@@ -378,9 +375,8 @@
     const rows = unknownRows(lv);
     $("dumpCount").textContent = `${rows.length} word${rows.length === 1 ? "" : "s"} marked “No”.`;
     $("dumpBody").innerHTML = rows.map(({ w, e }) =>
-      `<tr><td class="t" lang="zh-Hant">${esc(w)}</td><td lang="zh-Hans">${esc(e.simplified)}</td>` +
-      `<td>${e.readings.map(r => esc(r.pinyin)).join("<br>")}</td>` +
-      `<td>${e.readings.map(r => esc(r.meanings.join("; "))).join("<br>")}</td></tr>`
+      `<tr><td class="t" lang="zh-Hant">${esc(e.traditional)}</td><td lang="zh-Hans">${esc(e.simplified)}</td>` +
+      `<td>${esc(e.pinyin)}</td><td>${esc(e.meaning)}</td></tr>`
     ).join("");
   }
   $("dumpBtn").onclick = () => {
@@ -397,8 +393,7 @@
   $("closeDump").onclick = () => prevView === "quiz" ? (show("quiz"), updateStats()) : renderPicker();
   $("copyBtn").onclick = async () => {
     const text = unknownRows($("dumpLevel").value).map(({ w, e }) =>
-      [w, e.simplified, e.readings.map(r => r.pinyin).join(" / "),
-       e.readings.map(r => r.meanings.join("; ")).join(" / ")].join("\t")
+      [e.traditional, e.simplified, e.pinyin, e.meaning].join("\t")
     ).join("\n");
     try { await navigator.clipboard.writeText(text); $("copyBtn").textContent = "Copied!"; }
     catch { prompt("Copy this text:", text); }
@@ -555,11 +550,31 @@
     setStatus("Sync unavailable");
   });
 
+  // hsk3_vocab.json lists each level's words as {simplified, traditional, pinyin,
+  // pos, meaning}. Answers are saved under the traditional form, as before, so
+  // existing progress carries over. When a traditional form appears more than once
+  // (e.g. 長 cháng and 長 zhǎng), the first one keeps the bare key and the later
+  // ones get "長 (zhǎng V)".
+  function indexVocab(data) {
+    const out = {}, used = new Set();
+    for (const [lv, list] of Object.entries(data)) {
+      out[lv] = {};
+      for (const e of list) {
+        let key = e.traditional;
+        if (used.has(key)) key = `${e.traditional} (${e.pinyin}${e.pos ? " " + e.pos : ""})`;
+        for (let n = 2; used.has(key); n++) key = `${e.traditional} (${e.pinyin} ${n})`;
+        used.add(key);
+        out[lv][key] = e;
+      }
+    }
+    return out;
+  }
+
   // ---------- Boot ----------
   fetch("hsk3_vocab.json")
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(data => {
-      vocab = data;
+      vocab = indexVocab(data);
       $("loading").classList.add("hidden");
       renderPicker();
     })

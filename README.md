@@ -4,23 +4,46 @@ A single-page app for finding out which HSK vocabulary you already know.
 
 1. Pick an HSK level (1–6, or the combined 7–9 band).
 2. Each word is shown in **traditional** characters only. Answer **Yes**, **No**, or **Maybe**.
-3. **Maybe** reveals the simplified form, pinyin and English. The Maybe button then goes away, and you have to answer Yes or No.
+3. **Maybe** reveals the simplified form, the pinyin and the English meaning. The Maybe button then goes away, and you have to answer Yes or No.
 4. Your answers are saved in your browser's `localStorage`. If you **sign in with Google**, they are also saved to Firebase Firestore (document `users/<your uid>`) and synced across your devices. The first time you sign in on a browser, its existing answers are merged into your cloud copy. When you come back, you only see the words you haven't answered yet.
 5. **Dump unknown** lists every word you answered **No** to, for one level or all levels. You can copy the list as tab-separated text, which pastes cleanly into a spreadsheet or flashcard app.
 
 Other features: keyboard shortcuts (Y / M / N), **Undo last answer**, **Reset this level**, a **Review my "No" words** pass once a level is finished, and **Remove retired words** in the menu, which deletes saved answers (locally and in the cloud) for words that are no longer in any level.
 
-`build_hsk.py` leaves out archaic variant glyphs (for example 咊 for 和) and simplified characters listed as traditional (for example 从 next to 從). It keeps alternate forms that are still in everyday use in Taiwan or Hong Kong, such as 盃 and 綫; these are listed in `KEEP_VARIANT_CHARS`.
+## Word list sources
+
+The word lists follow the **2025 HSK Examination Syllabus** (新版HSK考试大纲, Center for Language Education and Cooperation, November 2025), the document the HSK 3.0 exam is based on. Its levels hold 300, 200, 500, 1,000, 1,600, 1,800 and 5,600 new words (11,000 in all). It is a different document from the 2021 national standard GF 0025-2021, which is also called "HSK 3.0" and places about 40% of shared words at different levels.
+
+- **Words, levels and pinyin:** [harukicoder/hsk30](https://github.com/harukicoder/hsk30) (`corpus/syllabus2025/syllabus2025_entries.tsv`), extracted from the official syllabus PDF. It gives each entry's simplified form, level, pinyin and part of speech.
+- **Traditional forms:** [ivankra/hsk30](https://github.com/ivankra/hsk30) (`hsk30-expanded.csv`, MIT), which pairs each word of the 2021 list with its traditional form, matched here on the word and its reading. Words not in that list take the traditional form from CC-CEDICT.
+- **English meanings:** [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cedict) (CC BY-SA 4.0). The syllabus has no English, so `build_hsk.py` takes the first one or two senses of the CC-CEDICT entry for that word and reading that fit the syllabus's part of speech. Where that picks a misleading sense for a common word (for example 穿 "to bore through" instead of "to wear"), `OVERRIDES` in `build_hsk.py` gives the meaning by hand. A few words with no CC-CEDICT entry have their meanings in `MANUAL_MEANINGS`.
+
+The simplified word is the headword. Each entry has one traditional form, one pinyin reading (the one the syllabus gives) and one meaning:
+
+```json
+{"simplified": "爱", "traditional": "愛", "pinyin": "ài", "pos": "V", "meaning": "to love; to be fond of; to like"}
+```
+
+A word appears more than once when the syllabus lists it more than once, for example 还 hái "still" at level 1 and 还 huán "to return" at level 3.
+
+To rebuild the JSON:
+
+```bash
+curl -LO https://raw.githubusercontent.com/harukicoder/hsk30/HEAD/corpus/syllabus2025/syllabus2025_entries.tsv
+curl -LO https://raw.githubusercontent.com/ivankra/hsk30/master/hsk30-expanded.csv
+curl -L https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz | gunzip > cedict_ts.u8
+python3 build_hsk.py syllabus2025_entries.tsv hsk30-expanded.csv cedict_ts.u8 hsk3_vocab.json
+```
 
 ## Files
 
 | File | Purpose |
 |---|---|
 | `index.html` | The whole app (HTML, CSS and JS in one file, no build step) |
-| `hsk3_vocab.json` | Vocabulary keyed by level, then by traditional word |
-| `build_hsk.py` | Regenerates `hsk3_vocab.json` from [drkameleon/complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) |
+| `hsk3_vocab.json` | Vocabulary keyed by level: a list of `{simplified, traditional, pinyin, pos, meaning}` entries in syllabus order |
+| `build_hsk.py` | Regenerates `hsk3_vocab.json` from the sources above |
 
-The word lists follow the HSK 3.0 standard. HSK 3.0 publishes levels 7–9 as one combined band, so the JSON stores it under a single `"7-9"` key and the app shows it as one level. The app builds its level list from the JSON's top-level keys, so it needs no code change if the levels change.
+The syllabus grades levels 7–9 as one combined band, so the JSON stores it under a single `"7-9"` key and the app shows it as one level. The app builds its level list from the JSON's top-level keys, so it needs no code change if the levels change.
 
 ## Running locally
 
@@ -34,7 +57,7 @@ Then open <http://localhost:8000>.
 
 ## Free hosting: GitHub Pages
 
-GitHub Pages hosts static sites for free from a public repository. It serves files gzip-compressed, so the 5.8 MB JSON file downloads as well under 1 MB.
+GitHub Pages hosts static sites for free from a public repository. It serves files gzip-compressed, so the 1.6 MB JSON file downloads as a few hundred KB.
 
 1. Create an empty repository on GitHub, for example `hsk-vocab`. It must be **public** on a free GitHub account.
 2. Push this folder to it:
