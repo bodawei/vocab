@@ -38,7 +38,18 @@
   #levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
   #levels button { padding: 14px 8px; text-align: center; }
   #levels .num { font-size: 22px; font-weight: 600; display: block; }
-  #levels .prog { font-size: 12px; color: var(--muted); }
+  #levels .num { white-space: nowrap; }
+  @media (max-width: 420px) {
+    #picker { padding: 16px; }
+    #levels button { padding: 12px 4px; }
+  }
+  #levels .prog { font-size: 12px; color: var(--muted); display: block; line-height: 1.4; white-space: nowrap; }
+  #levels .prog.on { color: var(--accent); font-weight: 600; }
+
+  .modes { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-top: 12px; }
+  .modes button { flex: 1; border: none; border-radius: 0; padding: 10px 6px; background: var(--card); }
+  .modes button + button { border-left: 1px solid var(--line); }
+  .modes button[aria-pressed="true"] { background: var(--accent); color: var(--card); font-weight: 600; }
 
   .stats { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--muted); margin-bottom: 12px; }
   .stats b { color: var(--ink); font-weight: 600; }
@@ -118,7 +129,13 @@
 
   <!-- Level picker -->
   <section id="picker" class="card hidden">
-    <div>Which HSK level do you want to study?</div>
+    <div>What do you want to test?</div>
+    <div class="modes" id="modes" role="group" aria-label="Test">
+      <button data-mode="trad">Traditional</button>
+      <button data-mode="simp">Simplified</button>
+      <button data-mode="pinyin">Pinyin</button>
+    </div>
+    <div style="margin-top: 20px">Which HSK level?</div>
     <div id="levels"></div>
     <p class="muted small">HSK 3.0 publishes levels 7–9 as one combined word list.</p>
   </section>
@@ -127,6 +144,7 @@
   <section id="quiz" class="hidden">
     <div class="stats">
       <span>Level <b id="sLevel"></b></span>
+      <span>Test <b id="sMode"></b></span>
       <span>Known <b id="sYes"></b></span>
       <span>Unknown <b id="sNo"></b></span>
       <span>Remaining <b id="sLeft"></b></span>
@@ -135,7 +153,7 @@
 
     <div class="card" id="qcard">
       <div class="word" lang="zh-Hant" id="word"></div>
-      <div class="q">Do you know this?</div>
+      <div class="q" id="question">Do you know this?</div>
       <div id="details" class="hidden"></div>
       <div class="answers">
         <button id="yes">Yes</button>
@@ -162,6 +180,13 @@
       <label>Level
         <select id="dumpLevel"></select>
       </label>
+      <label>Test
+        <select id="dumpMode">
+          <option value="trad">Traditional</option>
+          <option value="simp">Simplified</option>
+          <option value="pinyin">Pinyin</option>
+        </select>
+      </label>
       <button id="copyBtn">Copy as text</button>
       <button class="link" id="closeDump">Close</button>
     </div>
@@ -177,12 +202,25 @@
 
 <script>
 (() => {
-  const STORE_KEY = "hskvocab.answers.v1";   // { "<traditional>": "yes" | "no" }
+  const STORE_KEY = "hskvocab.answers.v1";   // { "<answer key>": "yes" | "no" }, see akey()
   const LEVEL_KEY = "hskvocab.level";
+  const MODE_KEY = "hskvocab.mode";
   const $ = id => document.getElementById(id);
 
+  // The three tests. Each keeps its own answers for every word.
+  const MODES = {
+    trad:   { name: "Traditional", short: "Trad",   q: "Do you know this?" },
+    simp:   { name: "Simplified",  short: "Simp",   q: "Do you know this?" },
+    pinyin: { name: "Pinyin",      short: "Pinyin", q: "Can you pronounce this?" },
+  };
+  // Traditional answers keep the bare word key they have always used, so existing
+  // progress carries over; the other tests prefix it, e.g. "simp:愛", "pinyin:愛".
+  const akey = (w, m = mode) => m === "trad" ? w : `${m}:${w}`;
+
   let vocab = {};          // level -> { key -> {simplified, traditional, pinyin, pos, meaning} }
-  let answers = load();    // trad -> "yes" | "no"
+  let answers = load();    // answer key -> "yes" | "no"
+  let mode = (() => { try { return localStorage.getItem(MODE_KEY); } catch {} })();
+  if (!MODES[mode]) mode = "trad";
   let level = null;
   let queue = [];          // trad words still to ask in this session
   let current = null;
@@ -208,10 +246,13 @@
     for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
     return a;
   }
-  function counts(lv) {
+  function counts(lv, m = mode) {
     const words = Object.keys(vocab[lv] || {});
     let yes = 0, no = 0;
-    for (const w of words) { if (answers[w] === "yes") yes++; else if (answers[w] === "no") no++; }
+    for (const w of words) {
+      const a = answers[akey(w, m)];
+      if (a === "yes") yes++; else if (a === "no") no++;
+    }
     return { total: words.length, yes, no, left: words.length - yes - no };
   }
   function show(id) {
@@ -234,26 +275,36 @@
 
   // ---------- Level picker ----------
   function renderPicker() {
+    for (const b of $("modes").children) b.setAttribute("aria-pressed", b.dataset.mode === mode);
     const box = $("levels");
     box.innerHTML = "";
     for (const lv of Object.keys(vocab)) {
-      const c = counts(lv);
       const b = document.createElement("button");
-      b.innerHTML = `<span class="num">HSK ${lv}</span><span class="prog">${c.yes + c.no} / ${c.total} done</span>`;
+      b.innerHTML = `<span class="num">HSK ${lv}</span>` + Object.entries(MODES).map(([m, { short }]) => {
+        const c = counts(lv, m);
+        return `<span class="prog${m === mode ? " on" : ""}">${short} ${c.yes + c.no}/${c.total}</span>`;
+      }).join("");
       b.onclick = () => startLevel(lv);
       box.appendChild(b);
     }
     show("picker");
   }
+  $("modes").onclick = e => {
+    const b = e.target.closest("button[data-mode]");
+    if (!b) return;
+    mode = b.dataset.mode;
+    try { localStorage.setItem(MODE_KEY, mode); } catch {}
+    renderPicker();
+  };
 
   // ---------- Quiz ----------
   function startLevel(lv, review = false) {
     level = lv;
     reviewMode = review;
-    $("resetLevel").textContent = `Reset HSK ${lv}…`;
+    $("resetLevel").textContent = `Reset HSK ${lv} ${MODES[mode].name}…`;
     try { localStorage.setItem(LEVEL_KEY, lv); } catch {}
     const words = Object.keys(vocab[lv]);
-    queue = shuffle(words.filter(w => review ? answers[w] === "no" : !answers[w]));
+    queue = shuffle(words.filter(w => review ? answers[akey(w)] === "no" : !answers[akey(w)]));
     history = [];
     show("quiz");
     next();
@@ -262,6 +313,7 @@
   function updateStats() {
     const c = counts(level);
     $("sLevel").textContent = level;
+    $("sMode").textContent = MODES[mode].name;
     $("sYes").textContent = c.yes;
     $("sNo").textContent = c.no;
     $("sLeft").textContent = reviewMode ? `${queue.length + (current ? 1 : 0)} (review)` : c.left;
@@ -283,7 +335,11 @@
     } else {
       $("qcard").classList.remove("hidden");
       $("doneCard").classList.add("hidden");
-      $("word").textContent = vocab[level][current].traditional;
+      // The pinyin test shows the traditional form, as the main test does.
+      const simp = mode === "simp";
+      $("word").textContent = vocab[level][current][simp ? "simplified" : "traditional"];
+      $("word").lang = simp ? "zh-Hans" : "zh-Hant";
+      $("question").textContent = MODES[mode].q;
     }
     updateStats();
   }
@@ -294,7 +350,10 @@
 
   function reveal() {
     const e = vocab[level][current];
-    const html = `<div class="simp">Simplified <span lang="zh-Hans">${esc(e.simplified)}</span></div>` +
+    // Show the form that isn't on screen (the pinyin test shows traditional).
+    const html = (mode === "simp"
+        ? `<div class="simp">Traditional <span lang="zh-Hant">${esc(e.traditional)}</span></div>`
+        : `<div class="simp">Simplified <span lang="zh-Hans">${esc(e.simplified)}</span></div>`) +
       `<div class="reading"><div class="pinyin">${esc(e.pinyin)}</div><ol><li>${esc(e.meaning)}</li></ol></div>`;
     $("details").innerHTML = html;
     $("details").classList.remove("hidden");
@@ -303,17 +362,18 @@
 
   function answer(val) {
     if (!current) return;
-    history.push({ word: current, prev: answers[current] });
-    answers[current] = val;
-    save([current]);
+    const k = akey(current);
+    history.push({ word: current, key: k, prev: answers[k] });
+    answers[k] = val;
+    save([k]);
     next();
   }
 
   function undo() {
     const h = history.pop();
     if (!h) return;
-    if (h.prev) answers[h.word] = h.prev; else delete answers[h.word];
-    save([h.word]);
+    if (h.prev) answers[h.key] = h.prev; else delete answers[h.key];
+    save([h.key]);
     if (current) queue.unshift(current);
     queue.unshift(h.word);
     next();
@@ -326,8 +386,8 @@
   $("reviewNo").onclick = () => startLevel(level, true);
   $("changeLevel").onclick = renderPicker;
   $("resetLevel").onclick = () => {
-    if (!confirm(`Clear all your answers for HSK ${level}?`)) return;
-    const words = Object.keys(vocab[level]).filter(w => w in answers);
+    if (!confirm(`Clear your ${MODES[mode].name} answers for HSK ${level}?`)) return;
+    const words = Object.keys(vocab[level]).map(w => akey(w)).filter(k => k in answers);
     for (const w of words) delete answers[w];
     save(words);
     startLevel(level);
@@ -337,14 +397,15 @@
   // in any level, e.g. archaic variant glyphs dropped from hsk3_vocab.json.
   $("pruneBtn").onclick = () => {
     if (!Object.keys(vocab).length) return;
-    const live = new Set(Object.values(vocab).flatMap(Object.keys));
+    const live = new Set(Object.values(vocab).flatMap(Object.keys)
+      .flatMap(w => Object.keys(MODES).map(m => akey(w, m))));
     const stale = Object.keys(answers).filter(w => !live.has(w));
     if (!stale.length) { alert("All your saved answers are for words still in the list."); return; }
     const sample = stale.slice(0, 40).join(" ") + (stale.length > 40 ? " …" : "");
     if (!confirm(`Remove ${stale.length} saved answer${stale.length === 1 ? "" : "s"} for words no longer in the list?\n\n${sample}`)) return;
     for (const w of stale) delete answers[w];
     save(stale);
-    history = history.filter(h => live.has(h.word));
+    history = history.filter(h => live.has(h.key));
     refreshView();
   };
 
@@ -358,12 +419,12 @@
 
   // ---------- Dump unknown ----------
   let prevView = "picker";
-  function unknownRows(lv) {
+  function unknownRows(lv, m) {
     const levels = lv === "all" ? Object.keys(vocab) : [lv];
     const seen = new Set(), rows = [];
     for (const l of levels) {
       for (const [w, e] of Object.entries(vocab[l])) {
-        if (answers[w] !== "no" || seen.has(w)) continue;
+        if (answers[akey(w, m)] !== "no" || seen.has(w)) continue;
         seen.add(w);
         rows.push({ w, e, l });
       }
@@ -372,8 +433,8 @@
   }
   function renderDump() {
     const lv = $("dumpLevel").value;
-    const rows = unknownRows(lv);
-    $("dumpCount").textContent = `${rows.length} word${rows.length === 1 ? "" : "s"} marked “No”.`;
+    const rows = unknownRows(lv, $("dumpMode").value);
+    $("dumpCount").textContent = `${rows.length} word${rows.length === 1 ? "" : "s"} marked “No” in the ${MODES[$("dumpMode").value].name} test.`;
     $("dumpBody").innerHTML = rows.map(({ w, e }) =>
       `<tr><td class="t" lang="zh-Hant">${esc(e.traditional)}</td><td lang="zh-Hans">${esc(e.simplified)}</td>` +
       `<td>${esc(e.pinyin)}</td><td>${esc(e.meaning)}</td></tr>`
@@ -386,13 +447,15 @@
     sel.innerHTML = `<option value="all">All levels</option>` +
       Object.keys(vocab).map(l => `<option value="${l}">HSK ${l}</option>`).join("");
     sel.value = level || "all";
+    $("dumpMode").value = mode;
     renderDump();
     show("dump");
   };
   $("dumpLevel").onchange = renderDump;
+  $("dumpMode").onchange = renderDump;
   $("closeDump").onclick = () => prevView === "quiz" ? (show("quiz"), updateStats()) : renderPicker();
   $("copyBtn").onclick = async () => {
-    const text = unknownRows($("dumpLevel").value).map(({ w, e }) =>
+    const text = unknownRows($("dumpLevel").value, $("dumpMode").value).map(({ w, e }) =>
       [e.traditional, e.simplified, e.pinyin, e.meaning].join("\t")
     ).join("\n");
     try { await navigator.clipboard.writeText(text); $("copyBtn").textContent = "Copied!"; }
@@ -402,7 +465,7 @@
 
   // ---------- Cloud sync (Firebase) ----------
   // Signed out, the app works from localStorage only. Signed in, answers live in the
-  // Firestore document users/{uid} as { answers: { "<traditional>": "yes" | "no" } },
+  // Firestore document users/{uid} as { answers: { "<answer key>": "yes" | "no" } },
   // and localStorage is a local copy of it.
   const FIREBASE_VERSION = "12.19.0";
   const firebaseConfig = {
