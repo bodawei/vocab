@@ -2,7 +2,7 @@
 
 A single-page app for finding out which HSK vocabulary you already know.
 
-1. Pick a test and an HSK level (1–6, or the combined 7–9 band). There are three tests, and each keeps its own answers, so every level shows three counts:
+1. Pick a test and an HSK level (1–6, or the combined 7–9 band). There are three tests, and each keeps its own answers, so every level shows three counts, each as answered/total with the number of unknown words (answered **No**) in parentheses, e.g. `Trad 300/1000 (145)`. The same counts summed over all levels are at the bottom. The tests are:
    - **Traditional**: each word is shown in traditional characters. Do you know it?
    - **Simplified**: each word is shown in simplified characters. Do you know it?
    - **Pinyin**: each word is shown in traditional characters. Can you pronounce it?
