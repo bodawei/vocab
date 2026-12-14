@@ -35,15 +35,18 @@
   .muted { color: var(--muted); }
   .small { font-size: 14px; }
 
-  #levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+  #levels { display: grid; grid-template-columns: repeat(auto-fill, minmax(162px, 1fr)); gap: 10px; margin-top: 16px; }
   #levels button { padding: 14px 8px; text-align: center; }
   #levels .num { font-size: 22px; font-weight: 600; display: block; }
   #levels .num { white-space: nowrap; }
   @media (max-width: 420px) {
     #picker { padding: 16px; }
+    #levels { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
     #levels button { padding: 12px 4px; }
   }
   #levels .prog { font-size: 12px; color: var(--muted); display: block; line-height: 1.4; white-space: nowrap; }
+  @media (max-width: 420px) { #levels .prog { font-size: 11px; } }
+  #levels .total { grid-column: 1 / -1; padding: 14px 8px; text-align: center; border-top: 1px solid var(--line); }
   #levels .prog.on { color: var(--accent); font-weight: 600; }
 
   .modes { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-top: 12px; }
@@ -278,15 +281,28 @@
     for (const b of $("modes").children) b.setAttribute("aria-pressed", b.dataset.mode === mode);
     const box = $("levels");
     box.innerHTML = "";
-    for (const lv of Object.keys(vocab)) {
-      const b = document.createElement("button");
-      b.innerHTML = `<span class="num">HSK ${lv}</span>` + Object.entries(MODES).map(([m, { short }]) => {
+    const levels = Object.keys(vocab);
+    // One line per test: answered/total (unknown), summed over the given levels.
+    const progress = lvs => Object.entries(MODES).map(([m, { short }]) => {
+      let done = 0, total = 0, no = 0;
+      for (const lv of lvs) {
         const c = counts(lv, m);
-        return `<span class="prog${m === mode ? " on" : ""}">${short} ${c.yes + c.no}/${c.total}</span>`;
-      }).join("");
+        done += c.yes + c.no; total += c.total; no += c.no;
+      }
+      return `<span class="prog${m === mode ? " on" : ""}">${short} ${done}/${total} (${no})</span>`;
+    }).join("");
+    for (const lv of levels) {
+      const b = document.createElement("button");
+      b.innerHTML = `<span class="num">HSK ${lv}</span>` + progress([lv]);
       b.onclick = () => startLevel(lv);
       box.appendChild(b);
     }
+    // Level keys can be a band ("7-9"), so the range runs from the first number to the last.
+    const nums = levels.join("-").split("-");
+    const t = document.createElement("div");
+    t.className = "total";
+    t.innerHTML = `<span class="num">HSK ${nums[0]}-${nums[nums.length - 1]} totals</span>` + progress(levels);
+    box.appendChild(t);
     show("picker");
   }
   $("modes").onclick = e => {
